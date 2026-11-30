@@ -1,7 +1,31 @@
-.Rproj.user
+# RStudio y R
+.Rproj.user/
 .Rhistory
 .RData
 .Ruserdata
-report.html
-report.docx
+Rplots.pdf
 desktop.ini
+
+# Datos: se regeneran con MASTER.R y se documentan en documentation/
+data/raw/*
+data/intermediate/*
+data/final/*
+!data/raw/README.md
+!data/intermediate/README.md
+!data/final/README.md
+
+# Excepción: las Estadísticas de Nacidos Vivos y las proyecciones de
+# población no tienen script de descarga y se versionan en data/raw/ (los
+# CSV de 2018 a 2022 con Git LFS, ver .gitattributes). Ver
+# documentation/ficha.md.
+!data/raw/ENV_*.sav
+!data/raw/ENV_*.csv
+!data/raw/Proyecciones_poblacionales.xlsx
+
+# Renders del texto archivado del autor
+documentation/archive/report/report.html
+documentation/archive/report/report.docx
+
+# Intermedios del PDF del artículo. El PDF final, outputs/pdf/, se versiona.
+code/pdf/build/
+code/pdf/__pycache__/

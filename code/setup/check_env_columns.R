@@ -2,7 +2,7 @@ library(readr)
 library(haven)
 
 read_env <- function(year) {
-  path <- file.path("data", sprintf("ENV_%s", year))
+  path <- file.path("data/raw", sprintf("ENV_%s", year))
   if (year >= 2018) {
     read_delim(paste0(path, ".csv"), delim = ";", locale = locale(encoding = "UTF-8"))
   } else {
