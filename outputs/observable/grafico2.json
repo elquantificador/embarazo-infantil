@@ -1,0 +1,94 @@
+{
+  "id": "embarazo-infantil-2024-grafico2",
+  "kind": "horizontal-bar",
+  "config": {
+    "category": "provincia",
+    "series": "provincia",
+    "category_order": ["Morona Santiago", "Napo", "Santo Domingo de los Tsáchilas", "Los Ríos", "Orellana", "Pastaza", "Esmeraldas", "Zamora Chinchipe"],
+    "value": "tasa",
+    "label": "etiqueta",
+    "label_offset": 1,
+    "x_domain": [0, 105],
+    "margin_left": 210,
+    "x_ticks_compact": 3,
+    "hide_legend": true,
+    "category_mobile_labels": {
+      "Santo Domingo de los Tsáchilas": "Santo Domingo"
+    },
+    "palette": {
+      "Morona Santiago": "#647A8F",
+      "Napo": "#647A8F",
+      "Santo Domingo de los Tsáchilas": "#647A8F",
+      "Los Ríos": "#647A8F",
+      "Orellana": "#647A8F",
+      "Pastaza": "#647A8F",
+      "Esmeraldas": "#647A8F",
+      "Zamora Chinchipe": "#647A8F"
+    },
+    "tip_fields": [
+      {
+        "field": "provincia",
+        "label": "Provincia"
+      },
+      {
+        "field": "etiqueta",
+        "label": "Tasa por cada mil"
+      },
+      {
+        "field": "nacimientos",
+        "label": "Nacidos vivos"
+      }
+    ]
+  },
+  "source_script": "code/analysis/03_export_observable_json.R",
+  "data": [
+    {
+      "provincia": "Morona Santiago",
+      "tasa": 98.43,
+      "etiqueta": "98.43",
+      "nacimientos": 1017
+    },
+    {
+      "provincia": "Napo",
+      "tasa": 92.61,
+      "etiqueta": "92.61",
+      "nacimientos": 634
+    },
+    {
+      "provincia": "Santo Domingo de los Tsáchilas",
+      "tasa": 84.69,
+      "etiqueta": "84.69",
+      "nacimientos": 1856
+    },
+    {
+      "provincia": "Los Ríos",
+      "tasa": 84.51,
+      "etiqueta": "84.51",
+      "nacimientos": 3678
+    },
+    {
+      "provincia": "Orellana",
+      "tasa": 83.92,
+      "etiqueta": "83.92",
+      "nacimientos": 634
+    },
+    {
+      "provincia": "Pastaza",
+      "tasa": 77.17,
+      "etiqueta": "77.17",
+      "nacimientos": 440
+    },
+    {
+      "provincia": "Esmeraldas",
+      "tasa": 77.01,
+      "etiqueta": "77.01",
+      "nacimientos": 2444
+    },
+    {
+      "provincia": "Zamora Chinchipe",
+      "tasa": 70.23,
+      "etiqueta": "70.23",
+      "nacimientos": 411
+    }
+  ]
+}

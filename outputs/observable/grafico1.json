@@ -1,0 +1,72 @@
+{
+  "id": "embarazo-infantil-2024-grafico1",
+  "kind": "separate-lines",
+  "config": {
+    "x": "anio_nac",
+    "panels": [
+      {
+        "field": "tasa_10_14",
+        "label": "10-14 años",
+        "color": "#F8766D"
+      },
+      {
+        "field": "tasa_15_19",
+        "label": "15-19 años",
+        "color": "#00BFC4"
+      }
+    ]
+  },
+  "source_script": "code/analysis/03_export_observable_json.R",
+  "data": [
+    {
+      "anio_nac": 2013,
+      "tasa_10_14": 3.286,
+      "tasa_15_19": 80.196
+    },
+    {
+      "anio_nac": 2014,
+      "tasa_10_14": 3.38,
+      "tasa_15_19": 77.817
+    },
+    {
+      "anio_nac": 2015,
+      "tasa_10_14": 3.42,
+      "tasa_15_19": 79.03
+    },
+    {
+      "anio_nac": 2016,
+      "tasa_10_14": 2.986,
+      "tasa_15_19": 70.815
+    },
+    {
+      "anio_nac": 2017,
+      "tasa_10_14": 3.012,
+      "tasa_15_19": 71.233
+    },
+    {
+      "anio_nac": 2018,
+      "tasa_10_14": 2.707,
+      "tasa_15_19": 69.74
+    },
+    {
+      "anio_nac": 2019,
+      "tasa_10_14": 2.331,
+      "tasa_15_19": 63.85
+    },
+    {
+      "anio_nac": 2020,
+      "tasa_10_14": 2.127,
+      "tasa_15_19": 55.762
+    },
+    {
+      "anio_nac": 2021,
+      "tasa_10_14": 2.37,
+      "tasa_15_19": 50.534
+    },
+    {
+      "anio_nac": 2022,
+      "tasa_10_14": 2.444,
+      "tasa_15_19": 48.461
+    }
+  ]
+}
