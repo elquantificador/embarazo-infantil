@@ -17,19 +17,28 @@ datos_combinados <- readRDS("data/intermediate/datos_combinados.rds")
 PROYECCIONES_long <- readRDS("data/intermediate/proyecciones_long.rds")
 ENV_2022_LIMPIA_filtr <- readRDS("data/intermediate/env_2022_limpia_filtr.rds")
 
+# Denominadores: mujeres de cada grupo de edad por provincia y año, y la
+# suma de los dos grupos para la tasa de 10 a 19 años.
+
+proy_10.14 <- PROYECCIONES_long %>% filter(grupo_edad == "10-14") %>% select(-grupo_edad)
+proy_15.19 <- PROYECCIONES_long %>% filter(grupo_edad == "15-19") %>% select(-grupo_edad)
+proy_10.19 <- PROYECCIONES_long %>%
+  group_by(prov_res, anio_nac) %>%
+  summarize(num_proy = sum(num_proy), .groups = "drop")
+
 #TASA DE 10 A 19 AÑOS POR PROVINCIA 2013-2022
 embarazos_filtrados.10.19 <- datos_combinados %>%
   filter(edad_mad >= 10 & edad_mad <= 19)
 
 #Agrupa por provincia y año + número de registros
 nacimientos_por_provincia10.19 <- embarazos_filtrados.10.19 %>%
-  group_by(prov_nac, anio_nac) %>%
+  group_by(prov_res, anio_nac) %>%
   summarize(num_nacimientos = n())
 
 # Creación base de datos con provincia, año, núm nacidos por año y núm proyección madres 10 a 19 años 
 
-tasa_embarazo_prov_10.19 <- merge(nacimientos_por_provincia10.19, PROYECCIONES_long, by.x = c("prov_nac", "anio_nac"), 
-                                  by.y = c("prov_nac", "anio_nac"), all.x = TRUE)
+tasa_embarazo_prov_10.19 <- merge(nacimientos_por_provincia10.19, proy_10.19, by.x = c("prov_res", "anio_nac"), 
+                                  by.y = c("prov_res", "anio_nac"), all.x = TRUE)
 
 tasa_embarazo_prov_10.19$Tasa <- (tasa_embarazo_prov_10.19$num_nacimientos / tasa_embarazo_prov_10.19$num_proy) * 1000 # Por cada 1,000 niñas de 10 a 19 años 
 
@@ -42,12 +51,12 @@ embarazos_filtrados.10.14 <- datos_combinados %>%
 
 #Agrupa por provincia y año + número de registros
 nacimientos_por_provincia10.14 <- embarazos_filtrados.10.14 %>%
-  group_by(prov_nac, anio_nac) %>%
+  group_by(prov_res, anio_nac) %>%
   summarize(num_nacimientos = n())
 
 # Creación base de datos con provincia, año, núm nacidos por año y núm proyección madres 10 a 14 años 
 
-tasa_embarazo_prov_10.14 <- merge(nacimientos_por_provincia10.14, PROYECCIONES_long, by.x = c("prov_nac", "anio_nac"), by.y = c("prov_nac", "anio_nac"), all.x = TRUE)
+tasa_embarazo_prov_10.14 <- merge(nacimientos_por_provincia10.14, proy_10.14, by.x = c("prov_res", "anio_nac"), by.y = c("prov_res", "anio_nac"), all.x = TRUE)
 tasa_embarazo_prov_10.14$Tasa <- (tasa_embarazo_prov_10.14$num_nacimientos / tasa_embarazo_prov_10.14$num_proy) * 1000 # Por cada 1,000 niñas de 10 a 14 años 
 
 #TASA DE 15 A 19 AÑOS POR PROVINCIA 2013-2022
@@ -59,18 +68,26 @@ embarazos_filtrados.15.19 <- datos_combinados %>%
 
 #Agrupa por provincia y año + número de registros
 nacimientos_por_provincia15.19 <- embarazos_filtrados.15.19 %>%
-  group_by(prov_nac, anio_nac) %>%
+  group_by(prov_res, anio_nac) %>%
   summarize(num_nacimientos = n())
 
 # Creación base de datos con provincia, año, núm nacidos por año y núm proyección madres 10 a 14 años 
 
-tasa_embarazo_prov_15.19 <- merge(nacimientos_por_provincia15.19, PROYECCIONES_long, by.x = c("prov_nac", "anio_nac"), by.y = c("prov_nac", "anio_nac"), all.x = TRUE)
+tasa_embarazo_prov_15.19 <- merge(nacimientos_por_provincia15.19, proy_15.19, by.x = c("prov_res", "anio_nac"), by.y = c("prov_res", "anio_nac"), all.x = TRUE)
 tasa_embarazo_prov_15.19$Tasa <- (tasa_embarazo_prov_15.19$num_nacimientos / tasa_embarazo_prov_15.19$num_proy) * 1000 # Por cada 1,000 niñas de 10 a 14 años 
 
 #############################################
 
-#Base de datos proyección poblacional por año 
-pr_total_por_anio <- PROYECCIONES_long %>%
+#Base de datos proyección poblacional por año y grupo de edad
+pr_total_por_anio.10.14 <- proy_10.14 %>%
+  group_by(anio_nac) %>%
+  summarize(total_poblacion = sum(num_proy))
+
+pr_total_por_anio.15.19 <- proy_15.19 %>%
+  group_by(anio_nac) %>%
+  summarize(total_poblacion = sum(num_proy))
+
+pr_total_por_anio.10.19 <- proy_10.19 %>%
   group_by(anio_nac) %>%
   summarize(total_poblacion = sum(num_proy))
 
@@ -79,10 +96,10 @@ pr_total_por_anio <- PROYECCIONES_long %>%
 #Total de embarazos por año 10 a 14 años 
 
 total_embarazos_por_año.10.14 <- aggregate(. ~ anio_nac, data = embarazos_filtrados.10.14, FUN = length)
-total_embarazos_por_año.10.14 <- total_embarazos_por_año.10.14[, -which(names(total_embarazos_por_año.10.14) == "prov_nac")]
+total_embarazos_por_año.10.14 <- total_embarazos_por_año.10.14[, -which(names(total_embarazos_por_año.10.14) == "prov_res")]
 
 # Combinación de dos bases de datos (total_embarazos_por_año.15.14 y pr_total_por_anio) por la columna "Anio nac"
-tasatotal10.14 <- merge(total_embarazos_por_año.10.14, pr_total_por_anio, by = "anio_nac", all = TRUE)
+tasatotal10.14 <- merge(total_embarazos_por_año.10.14, pr_total_por_anio.10.14, by = "anio_nac", all = TRUE)
 
 # Tasa por cada 1000 niñas 10-14
 tasatotal10.14$Tasa_Embarazos <- tasatotal10.14$edad_mad/ tasatotal10.14$total_poblacion * 1000
@@ -117,10 +134,10 @@ ggplot(tasatotal10.14, aes(x = anio_nac, y = Tasa_Embarazos)) +
 
 total_embarazos_por_año.15.19 <- aggregate(. ~ anio_nac, data = embarazos_filtrados.15.19, FUN = length)
 total_embarazos_por_año.10.19 <- aggregate(. ~ anio_nac, data = embarazos_filtrados.10.19, FUN = length)
-total_embarazos_por_año.15.19 <- total_embarazos_por_año.15.19[, -which(names(total_embarazos_por_año.15.19) == "prov_nac")]
+total_embarazos_por_año.15.19 <- total_embarazos_por_año.15.19[, -which(names(total_embarazos_por_año.15.19) == "prov_res")]
 
 # Combinación de dos bases de datos (total_embarazos_por_año.15.14 y pr_total_por_anio) por la columna "Anio nac"
-tasatotal15.19 <- merge(total_embarazos_por_año.15.19, pr_total_por_anio, by = "anio_nac", all = TRUE)
+tasatotal15.19 <- merge(total_embarazos_por_año.15.19, pr_total_por_anio.15.19, by = "anio_nac", all = TRUE)
 
 # Tasa por cada 1000 niñas 15-19
 tasatotal15.19$Tasa_Embarazos <- tasatotal15.19$edad_mad/ tasatotal15.19$total_poblacion * 1000
@@ -156,7 +173,7 @@ ggplot(tasatotal15.19, aes(x = anio_nac, y = Tasa_Embarazos)) +
 #Tasa por año 
 
 # Combinación de dos bases de datos (total_embarazos_por_año.15.14 y pr_total_por_anio) por la columna "Anio nac"
-tasatotal10.19 <- merge(total_embarazos_por_año.10.19, pr_total_por_anio, by = "anio_nac", all = TRUE)
+tasatotal10.19 <- merge(total_embarazos_por_año.10.19, pr_total_por_anio.10.19, by = "anio_nac", all = TRUE)
 
 # Tasa por cada 1000 niñas 10-19
 tasatotal10.19$Tasa_Embarazos <- (tasatotal10.19$edad_mad/ tasatotal10.19$total_poblacion) * 1000
@@ -196,8 +213,8 @@ print(Gráfico_1)
 #Porcentaje de reducción 
 
 # Definir las tasas de 2013 y 2022
-tasa_2013 <- 80.19
-tasa_2022 <- 48.46
+tasa_2013 <- tasatotal15.19$Tasa_Embarazos[tasatotal15.19$anio_nac == "2013"]
+tasa_2022 <- tasatotal15.19$Tasa_Embarazos[tasatotal15.19$anio_nac == "2022"]
 
 # Calcular la reducción absoluta
 reduccion_absoluta <- tasa_2013 - tasa_2022
@@ -239,12 +256,12 @@ Por_prov_2022.filtr <- ENV_2022_LIMPIA_filtr %>%
 colores <- brewer.pal(5, "Set1")
 
 Por_prov_2022 <- Por_prov_2022.filtr%>%
-  group_by(prov_nac, anio_nac) %>%
+  group_by(prov_res, anio_nac) %>%
   summarize(num_nacimientos = n())
 
 # Tasa embarazo infantil por provincia solo del 2022 
 tasa_embarazo_2022_prov <- tasa_embarazo_prov_10.19 %>%
-  select(prov_nac, anio_nac, Tasa)
+  select(prov_res, anio_nac, Tasa)
 
 tasa_embarazo_2022_prov <- tasa_embarazo_2022_prov %>%
   filter(anio_nac == 2022)
@@ -255,7 +272,7 @@ tasa_embarazo_2022_prov <- tasa_embarazo_2022_prov %>%
 #Crear gráfico de barras 
 # Gráfico de barras horizontales - Por provinica 2022
 
-Gráfico_2= ggplot(data = head(tasa_embarazo_2022_prov, 8), aes(x = reorder(prov_nac, desc(-Tasa)), y = Tasa)) +
+Gráfico_2= ggplot(data = head(tasa_embarazo_2022_prov, 8), aes(x = reorder(prov_res, desc(-Tasa)), y = Tasa)) +
   geom_col(width = 0.8, fill = "#647A8F", color = "black") +
   geom_text(aes(label = sprintf("%.2f", Tasa)),
             color = "black", size = 3, hjust = -0.1) +
@@ -271,7 +288,7 @@ Gráfico_2= ggplot(data = head(tasa_embarazo_2022_prov, 8), aes(x = reorder(prov
     panel.background = element_blank(),  # Eliminar el fondo gris
     plot.background = element_blank()    # Ajustar el margen inferior para dejar espacio para el caption
   ) +
-  coord_flip(ylim = c(60, 100)) +
+  coord_flip(ylim = c(0, max(head(tasa_embarazo_2022_prov, 8)$Tasa) * 1.15)) +
   theme(plot.caption = element_text(hjust = 0, color = "black", face = "italic", margin = margin(t = unit(1, "lines")))) +
   labs(caption = "Nota: La tasa representa el número de nacimientos vivos por cada mil niñas \ny adolescentes habitantes en cada provincia del Ecuador. \nFuente: Instituto Nacional de Estadísticas y Censos (INEC).")
 
