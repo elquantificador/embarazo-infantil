@@ -42,10 +42,12 @@ proyecciones <- readRDS("data/intermediate/proyecciones_long.rds")
 
 # La edad de la madre viene como texto y el script original la compara
 # con números; se repite la misma comparación para obtener las mismas
-# tasas. El denominador es la proyección total de cada año.
+# tasas. El denominador de cada grupo es la población de mujeres de esa
+# edad en el año.
 
 poblacion_anual <- proyecciones |>
-  summarise(total_poblacion = sum(num_proy), .by = anio_nac) |>
+  mutate(grupo = if_else(grupo_edad == "10-14", "tasa_10_14", "tasa_15_19")) |>
+  summarise(total_poblacion = sum(num_proy), .by = c(anio_nac, grupo)) |>
   mutate(anio_nac = as.numeric(anio_nac))
 
 tasas_anuales <- nacimientos |>
@@ -57,7 +59,7 @@ tasas_anuales <- nacimientos |>
   ) |>
   filter(!is.na(grupo)) |>
   count(anio_nac, grupo, name = "nacimientos") |>
-  left_join(poblacion_anual, by = join_by(anio_nac)) |>
+  left_join(poblacion_anual, by = join_by(anio_nac, grupo)) |>
   mutate(tasa = round(nacimientos / total_poblacion * 1000, 3)) |>
   select(anio_nac, grupo, tasa) |>
   pivot_wider(names_from = grupo, values_from = tasa) |>
@@ -80,21 +82,21 @@ grafico1_json <- list(
 # 3. Gráfico 2: provincias con las tasas más altas ----
 
 # Nacidos vivos de madres de 10 a 19 años por cada mil niñas y
-# adolescentes de la provincia, solo para 2022.
+# adolescentes de 10 a 19 años residentes en la provincia, solo para 2022.
 
 tasas_provincia <- nacimientos |>
   filter(anio_nac == anio_provincias, edad_mad >= 10 & edad_mad <= 19) |>
-  count(prov_nac, name = "nacimientos") |>
-  left_join(
+  count(prov_res, name = "nacimientos") |>
+  inner_join(
     proyecciones |>
       filter(anio_nac == as.character(anio_provincias)) |>
-      select(prov_nac, num_proy),
-    by = join_by(prov_nac)
+      summarise(num_proy = sum(num_proy), .by = prov_res),
+    by = join_by(prov_res)
   ) |>
   mutate(tasa = nacimientos / num_proy * 1000) |>
   slice_max(tasa, n = n_provincias) |>
   transmute(
-    provincia = prov_nac,
+    provincia = prov_res,
     tasa = round(tasa, 2),
     etiqueta = sprintf("%.2f", tasa),
     nacimientos
@@ -110,7 +112,7 @@ grafico2_json <- list(
     value = "tasa",
     label = "etiqueta",
     label_offset = 1,
-    x_domain = c(0, 105),
+    x_domain = c(0, ceiling(max(tasas_provincia$tasa) * 1.15)),
     margin_left = 210,
     x_ticks_compact = 3,
     hide_legend = TRUE,

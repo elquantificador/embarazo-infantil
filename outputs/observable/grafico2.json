@@ -4,11 +4,11 @@
   "config": {
     "category": "provincia",
     "series": "provincia",
-    "category_order": ["Morona Santiago", "Napo", "Santo Domingo de los Tsáchilas", "Los Ríos", "Orellana", "Pastaza", "Esmeraldas", "Zamora Chinchipe"],
+    "category_order": ["Napo", "Morona Santiago", "Esmeraldas", "Los Ríos", "Zamora Chinchipe", "Pastaza", "Sucumbíos", "Manabí"],
     "value": "tasa",
     "label": "etiqueta",
     "label_offset": 1,
-    "x_domain": [0, 105],
+    "x_domain": [0, 55],
     "margin_left": 210,
     "x_ticks_compact": 3,
     "hide_legend": true,
@@ -16,14 +16,14 @@
       "Santo Domingo de los Tsáchilas": "Santo Domingo"
     },
     "palette": {
-      "Morona Santiago": "#647A8F",
       "Napo": "#647A8F",
-      "Santo Domingo de los Tsáchilas": "#647A8F",
-      "Los Ríos": "#647A8F",
-      "Orellana": "#647A8F",
-      "Pastaza": "#647A8F",
+      "Morona Santiago": "#647A8F",
       "Esmeraldas": "#647A8F",
-      "Zamora Chinchipe": "#647A8F"
+      "Los Ríos": "#647A8F",
+      "Zamora Chinchipe": "#647A8F",
+      "Pastaza": "#647A8F",
+      "Sucumbíos": "#647A8F",
+      "Manabí": "#647A8F"
     },
     "tip_fields": [
       {
@@ -43,52 +43,52 @@
   "source_script": "code/analysis/03_export_observable_json.R",
   "data": [
     {
-      "provincia": "Morona Santiago",
-      "tasa": 98.43,
-      "etiqueta": "98.43",
-      "nacimientos": 1017
-    },
-    {
       "provincia": "Napo",
-      "tasa": 92.61,
-      "etiqueta": "92.61",
-      "nacimientos": 634
+      "tasa": 47.14,
+      "etiqueta": "47.14",
+      "nacimientos": 664
     },
     {
-      "provincia": "Santo Domingo de los Tsáchilas",
-      "tasa": 84.69,
-      "etiqueta": "84.69",
-      "nacimientos": 1856
-    },
-    {
-      "provincia": "Los Ríos",
-      "tasa": 84.51,
-      "etiqueta": "84.51",
-      "nacimientos": 3678
-    },
-    {
-      "provincia": "Orellana",
-      "tasa": 83.92,
-      "etiqueta": "83.92",
-      "nacimientos": 634
-    },
-    {
-      "provincia": "Pastaza",
-      "tasa": 77.17,
-      "etiqueta": "77.17",
-      "nacimientos": 440
+      "provincia": "Morona Santiago",
+      "tasa": 46.87,
+      "etiqueta": "46.87",
+      "nacimientos": 1052
     },
     {
       "provincia": "Esmeraldas",
-      "tasa": 77.01,
-      "etiqueta": "77.01",
-      "nacimientos": 2444
+      "tasa": 43.85,
+      "etiqueta": "43.85",
+      "nacimientos": 2569
+    },
+    {
+      "provincia": "Los Ríos",
+      "tasa": 39.27,
+      "etiqueta": "39.27",
+      "nacimientos": 3425
     },
     {
       "provincia": "Zamora Chinchipe",
-      "tasa": 70.23,
-      "etiqueta": "70.23",
-      "nacimientos": 411
+      "tasa": 38.52,
+      "etiqueta": "38.52",
+      "nacimientos": 464
+    },
+    {
+      "provincia": "Pastaza",
+      "tasa": 36.41,
+      "etiqueta": "36.41",
+      "nacimientos": 419
+    },
+    {
+      "provincia": "Sucumbíos",
+      "tasa": 33.21,
+      "etiqueta": "33.21",
+      "nacimientos": 689
+    },
+    {
+      "provincia": "Manabí",
+      "tasa": 31.7,
+      "etiqueta": "31.70",
+      "nacimientos": 4767
     }
   ]
 }

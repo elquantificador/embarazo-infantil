@@ -42,10 +42,17 @@ Cambios al adaptar el repositorio, sin tocar los cálculos:
 El artículo pregunta cuáles son las tasas de embarazo infantil y adolescente en
 Ecuador. Calcula tasas de nacidos vivos por cada mil mujeres de 10 a 14 años y
 de 15 a 19 años, para el total nacional y por provincia, entre 2013 y 2022. La
-unidad de análisis es el nacido vivo registrado según la edad de la madre; el
-denominador son las proyecciones poblacionales del INEC, que llegan hasta 2019
-y se repiten para 2020, 2021 y 2022. Esa repetición es la principal limitación
-de las tasas de los tres últimos años. El análisis es descriptivo.
+unidad de análisis es el nacido vivo registrado según la edad y la provincia de
+residencia de la madre; el denominador son las mujeres del mismo grupo de edad
+según las Estimaciones y Proyecciones de Población del INEC, revisión 2024
+(Censo 2022), para cada año de 2013 a 2022. El análisis es descriptivo.
+
+Corrección del 4 de diciembre de 2026: la versión publicada en 2024 usaba como
+denominador un solo grupo quinquenal de mujeres (`Proyecciones_poblacionales.xlsx`
+suma unas 786 mil en 2019), repetía 2019 para 2020-2022 y asignaba los
+nacimientos a la provincia del parto. Las tasas provinciales quedaban cerca del
+doble. `code/cleaning/00_download_proyecciones.R` descarga las proyecciones
+nuevas; el archivo viejo queda en `data/raw/` solo como registro.
 
 ## Requisitos
 
